@@ -62,7 +62,7 @@ def test_exec_handshake_headers_stay_out_of_debug_logs(caplog):
     from websockets.sync.server import serve
 
     from nomadpy import Client, Config, HttpBasicAuth
-    from nomadpy.allocations_exec import run
+    from nomadpy.allocations_exec import _run
 
     quiet = logging.getLogger("test.exec.server")
     quiet.setLevel(logging.INFO)
@@ -72,6 +72,6 @@ def test_exec_handshake_headers_stay_out_of_debug_logs(caplog):
         client = Client(Config(address=f"http://127.0.0.1:{port}", secret_id="SECRET-ID", http_auth=HttpBasicAuth("user", "PASS-WORD")))
         caplog.set_level(logging.DEBUG)
         with pytest.raises(ConnectionError):
-            run(client, "/v1/client/allocation/a1/exec", None, None, None, None, None, 5)
+            _run(client, "/v1/client/allocation/a1/exec", None, None, None, None, None, 5)
         server.shutdown()
     assert "SECRET-ID" not in caplog.text and base64.b64encode(b"user:PASS-WORD").decode() not in caplog.text
