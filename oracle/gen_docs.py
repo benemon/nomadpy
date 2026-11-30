@@ -56,7 +56,7 @@ FILE_PAGES = {
     "system.go": "system",
     "variables.go": "variables/variables",
 }
-# Methods whose endpoint is documented on another page than their file's; the longest matching "Receiver.Method" prefix wins.
+# Methods whose endpoint is documented on another page than their file's, or on no page (None); the longest matching "Receiver.Method" prefix wins.
 METHOD_PAGES = {
     "ACLAuth.": "acl/oidc",
     "ACLAuth.Login": "acl/login",
@@ -66,10 +66,15 @@ METHOD_PAGES = {
     "ACLPolicies.": "acl/policies",
     "ACLRoles.": "acl/roles",
     "ACLTokens.": "acl/tokens",
+    "Agent.InstallKey": None,
+    "Agent.ListKeys": None,
+    "Agent.RemoveKey": None,
+    "Agent.UseKey": None,
     "Allocations.GC": "client",
     "Allocations.Stats": "client",
     "CSIPlugins.": "plugins",
     "Jobs.Validate": "validate",
+    "Nodes.CSIVolumes": "volumes",
     "Nodes.GC": "client",
     "Nodes.GcAlloc": "client",
     "Nodes.Stats": "client",
@@ -135,6 +140,8 @@ def page(go_file, receiver, name):
     key = f"{receiver}.{name}"
     prefixes = [p for p in METHOD_PAGES if key.startswith(p)]
     path = METHOD_PAGES[max(prefixes, key=len)] if prefixes else FILE_PAGES[go_file]
+    if path is None:
+        return ""
     enterprise = go_file in ENTERPRISE_FILES or key.startswith(ENTERPRISE_METHODS)
     return f"[{path}]({API_DOCS}{path})" + (" Enterprise" if enterprise else "")
 
@@ -171,9 +178,12 @@ def main():
     changed = [m for m in modules if write(DOCS / f"api/{m}.md", f"# nomadpy.{m}\n\n::: nomadpy.{m}\n")]
     index = ["# Go and HTTP mapping", "",
              "One table per service class: the Python method, the Go methods of the pinned `api` module it ports, the "
-             "requests `oracle/fixtures/wire.json` records for it (path segments such as `j1` are the fixture's "
-             "identifiers), and the Nomad API docs page for the endpoint. Enterprise endpoints are marked as the API "
-             "docs mark them.", ""]
+             "requests `oracle/fixtures/wire.json` records for it, and the Nomad API docs page for the endpoint. "
+             "Enterprise endpoints are marked as the API docs mark them. An empty API docs cell is an endpoint the "
+             "API docs do not document.", "",
+             "Recorded paths are decoded and carry the fixture's identifiers in place of path parameters. Some "
+             "identifiers hold a space or a slash to test escaping: `GET /v1/job/j 1/x` is a request for the job "
+             "`j 1/x`.", ""]
     for s in services:
         index.append(f"- [{s}]({snake(s)}.md)")
         if write(DOCS / f"mapping/{snake(s)}.md", mapping_page(s, module_of[s], methods[s], requests)):

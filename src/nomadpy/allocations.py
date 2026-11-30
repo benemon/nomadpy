@@ -182,6 +182,7 @@ ALLOC_RESTART_REASON_WITHIN_POLICY = "Restart within policy"
 
 @dataclass
 class AllocNetworkStatus(Model):
+    """AllocNetworkStatus mirrors [api.AllocNetworkStatus](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#AllocNetworkStatus)."""
     interface_name: str = ""
     address: str = ""
     address_i_pv6: str = ""
@@ -190,6 +191,7 @@ class AllocNetworkStatus(Model):
 
 @dataclass
 class AllocationMetric(Model):
+    """AllocationMetric mirrors [api.AllocationMetric](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#AllocationMetric)."""
     nodes_evaluated: int = 0
     nodes_filtered: int = 0
     nodes_in_pool: int = 0
@@ -210,6 +212,7 @@ class AllocationMetric(Model):
 
 @dataclass
 class DesiredTransition(DesiredTransitionMethods, Model):
+    """DesiredTransition mirrors [api.DesiredTransition](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#DesiredTransition)."""
     migrate: bool | None = None
     reschedule: bool | None = None
     force_reschedule: bool | None = None
@@ -219,23 +222,27 @@ class DesiredTransition(DesiredTransitionMethods, Model):
 
 @dataclass
 class ExecStreamingExitResult(Model):
+    """ExecStreamingExitResult mirrors [api.ExecStreamingExitResult](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ExecStreamingExitResult)."""
     exit_code: int = field(default=0, metadata={'json': 'exit_code'})
 
 
 @dataclass
 class ExecStreamingIOOperation(Model):
+    """ExecStreamingIOOperation mirrors [api.ExecStreamingIOOperation](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ExecStreamingIOOperation)."""
     data: str | None = field(default=None, metadata={'json': 'data', 'omitempty': True})
     close: bool = field(default=False, metadata={'json': 'close', 'omitempty': True})
 
 
 @dataclass
 class ExecStreamingInput(Model):
+    """ExecStreamingInput mirrors [api.ExecStreamingInput](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ExecStreamingInput)."""
     stdin: ExecStreamingIOOperation | None = field(default=None, metadata={'json': 'stdin', 'omitempty': True})
     tty_size: TerminalSize | None = field(default=None, metadata={'json': 'tty_size', 'omitempty': True})
 
 
 @dataclass
 class ExecStreamingOutput(Model):
+    """ExecStreamingOutput mirrors [api.ExecStreamingOutput](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ExecStreamingOutput)."""
     stdout: ExecStreamingIOOperation | None = field(default=None, metadata={'json': 'stdout', 'omitempty': True})
     stderr: ExecStreamingIOOperation | None = field(default=None, metadata={'json': 'stderr', 'omitempty': True})
     exited: bool = field(default=False, metadata={'json': 'exited', 'omitempty': True})
@@ -244,6 +251,7 @@ class ExecStreamingOutput(Model):
 
 @dataclass
 class NodeScoreMeta(Model):
+    """NodeScoreMeta mirrors [api.NodeScoreMeta](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#NodeScoreMeta)."""
     node_id: str = field(default="", metadata={'json': 'NodeID'})
     scores: dict[str, float] | None = None
     norm_score: float = 0.0
@@ -251,12 +259,14 @@ class NodeScoreMeta(Model):
 
 @dataclass
 class TerminalSize(Model):
+    """TerminalSize mirrors [api.TerminalSize](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TerminalSize)."""
     height: int = field(default=0, metadata={'json': 'height', 'omitempty': True})
     width: int = field(default=0, metadata={'json': 'width', 'omitempty': True})
 
 
 @dataclass
 class Allocation(AllocationMethods, Model):
+    """Allocation mirrors [api.Allocation](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Allocation)."""
     id: str = field(default="", metadata={'json': 'ID'})
     namespace: str = ""
     eval_id: str = field(default="", metadata={'json': 'EvalID'})

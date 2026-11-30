@@ -18,18 +18,10 @@ def _json_name(name: str) -> str:
 class Model:
     """Model is the base for dataclasses that are decoded from, and encoded to, Nomad JSON.
 
-    JSON keys are the Go field names. A field whose Go name is not the
-    capitalised form of its Python name (ID, JobID, TGUpdates) declares it
-    with `field(metadata={"json": "JobID"})`. Keys the dataclass does not
-    declare are ignored so newer servers do not break older clients.
-
-    A field with `metadata={"duration": "string"}` is a Go time.Duration
-    that the Go client marshals as a duration string ("1h0m0s"); it is an
-    int of nanoseconds in Python and is encoded and decoded like Go does.
-    A field with `metadata={"time": True}` is a Go time.Time: an RFC 3339
-    string in Python, sent as Go's zero time when empty. A field with
-    `metadata={"omitempty": True}` mirrors the Go json tag and is left out
-    of the encoding when it is None or zero.
+    JSON keys are the Go field names. A Go time.Duration is an int of
+    nanoseconds. A Go time.Time is an RFC 3339 string. JSON keys the
+    dataclass does not declare are ignored, so newer servers do not break
+    older clients.
     """
 
     @classmethod

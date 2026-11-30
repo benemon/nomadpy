@@ -5,7 +5,7 @@
 | Python | Go | HTTP | API docs |
 |---|---|---|---|
 | [allocations][nomadpy.nodes.Nodes.allocations] | Allocations | `GET /v1/node/n1/allocations` | [nodes](https://developer.hashicorp.com/nomad/api-docs/nodes) |
-| [csi_volumes][nomadpy.nodes.Nodes.csi_volumes] | CSIVolumes | `GET /v1/volumes` | [nodes](https://developer.hashicorp.com/nomad/api-docs/nodes) |
+| [csi_volumes][nomadpy.nodes.Nodes.csi_volumes] | CSIVolumes | `GET /v1/volumes` | [volumes](https://developer.hashicorp.com/nomad/api-docs/volumes) |
 | [force_evaluate][nomadpy.nodes.Nodes.force_evaluate] | ForceEvaluate | `PUT /v1/node/n1/evaluate` | [nodes](https://developer.hashicorp.com/nomad/api-docs/nodes) |
 | [gc][nomadpy.nodes.Nodes.gc] | GC | `GET /v1/client/gc` | [client](https://developer.hashicorp.com/nomad/api-docs/client) |
 | [gc_alloc][nomadpy.nodes.Nodes.gc_alloc] | GcAlloc | `GET /v1/client/allocation/a1/gc` | [client](https://developer.hashicorp.com/nomad/api-docs/client) |

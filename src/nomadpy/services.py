@@ -66,6 +66,7 @@ SERVICE_PROVIDER_CONSUL = "consul"
 
 @dataclass
 class CheckRestart(Model):
+    """CheckRestart mirrors [api.CheckRestart](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CheckRestart)."""
     limit: int = 0
     grace: int | None = None
     ignore_warnings: bool = False
@@ -73,6 +74,7 @@ class CheckRestart(Model):
 
 @dataclass
 class Service(Model):
+    """Service mirrors [api.Service](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Service)."""
     name: str = ""
     tags: list[str] | None = None
     canary_tags: list[str] | None = None
@@ -97,6 +99,7 @@ class Service(Model):
 
 @dataclass
 class ServiceCheck(Model):
+    """ServiceCheck mirrors [api.ServiceCheck](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ServiceCheck)."""
     name: str = ""
     type: str = ""
     command: str = ""
@@ -128,6 +131,7 @@ class ServiceCheck(Model):
 
 @dataclass
 class ServiceWeights(Model):
+    """ServiceWeights mirrors [api.ServiceWeights](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ServiceWeights)."""
     passing: int = 0
     warning: int = 0
 

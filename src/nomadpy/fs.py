@@ -39,7 +39,7 @@ class StreamFrame(Model):
 
     @property
     def data_bytes(self) -> bytes:
-        """The frame's data decoded; the wire form is base64, as Go marshals []byte."""
+        """data_bytes is the frame's data decoded from base64, the wire form Go gives []byte."""
         return base64.b64decode(self.data) if self.data else b""
 
 

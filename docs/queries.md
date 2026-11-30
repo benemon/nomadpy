@@ -1,15 +1,17 @@
 # Queries and writes
 
-Every service method takes the Go package's per-request options as its
-last positional argument: [QueryOptions][nomadpy.api.QueryOptions] (`q`)
-on reads and [WriteOptions][nomadpy.api.WriteOptions] (`w`) on writes.
+A service method takes the Go package's per-request options when its Go
+method does: [QueryOptions][nomadpy.api.QueryOptions] (`q`) on reads and
+[WriteOptions][nomadpy.api.WriteOptions] (`w`) on writes. A method whose
+Go method takes no options, such as `status.leader()`, takes none. The options are the last
+positional argument, except on the streams, where `timeout` follows them,
+and on `allocations.exec` and `jobs.action_exec`, where `q` is keyword-only.
 Methods that return metadata return a tuple of the result and a
 [QueryMeta][nomadpy.api.QueryMeta] or [WriteMeta][nomadpy.api.WriteMeta].
 A Go `Foo` / `FooOpts` pair is one Python method whose extra options are
 keyword-only arguments.
 
 ```python
-from datetime import timedelta
 from nomadpy import Client, QueryOptions
 
 client = Client()
@@ -99,7 +101,11 @@ address, token, TLS and query options as every other call.
 
 ```python
 import io
+from nomadpy import Client
 
+client = Client()
+allocs, _ = client.jobs.allocations("web")
+alloc_id = allocs[0].id
 out = io.BytesIO()
 code = client.allocations.exec(alloc_id, "web", ["sh", "-c", "cat /etc/hostname"], stdout=out, timeout=30)
 ```

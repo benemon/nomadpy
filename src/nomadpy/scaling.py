@@ -25,7 +25,7 @@ class ScalingRequest(Model):
 
 @dataclass
 class ScalingPolicy(Model):
-    """ScalingPolicy; vertical policy types are Enterprise (Dynamic Application Sizing)."""
+    """ScalingPolicy is an autoscaling policy. Its vertical types are Enterprise (Dynamic Application Sizing)."""
 
     min: int | None = None
     max: int | None = None

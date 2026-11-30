@@ -83,3 +83,11 @@ jobs:
           make oracle
           make models
           git diff --exit-code -- oracle/fixtures src/nomadpy
+      - name: Install the docs tools
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -e '.[docs]'
+      - name: Reference pages match the generator and the site builds
+        run: |
+          make docs
+          git diff --exit-code -- docs/reference

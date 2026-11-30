@@ -7,7 +7,7 @@ from .models import Model
 
 @dataclass
 class AutopilotConfiguration(Model):
-    """AutopilotConfiguration; EnableRedundancyZones, DisableUpgradeMigration and EnableCustomUpgrades are Enterprise."""
+    """AutopilotConfiguration is the autopilot configuration of the servers. Its EnableRedundancyZones, DisableUpgradeMigration and EnableCustomUpgrades fields are Enterprise."""
 
     cleanup_dead_servers: bool = False
     last_contact_threshold: int = field(default=0, metadata={"duration": "string", "zero": "0s"})

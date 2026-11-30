@@ -40,6 +40,7 @@ def json_name(py):
 class Generator:
     def __init__(self, surface, go_file, only, mixins=None):
         self.surface = surface
+        self.godoc = f"https://pkg.go.dev/{surface['module']}@{surface['version']}"
         self.mixins = dict(m.split(":") for m in mixins.split(",")) if mixins else {}
         self.this = go_file.removesuffix(".go")
         self.structs = {name for f in surface["files"].values() for name in f["structs"]}
@@ -111,7 +112,7 @@ class Generator:
         return "Any", "None"
 
     def struct(self, name, st):
-        body = []
+        body = [f'    """{name} mirrors [api.{name}]({self.godoc}#{name})."""']
         for f in st["fields"]:
             if f.get("embedded"):
                 continue
@@ -135,7 +136,7 @@ class Generator:
             else:
                 body.append(f"    {py}: {ann} = {default}")
         bases = f"{self.mixins[name]}, Model" if name in self.mixins else "Model"
-        return f"@dataclass\nclass {name}({bases}):\n" + "\n".join(body or ["    pass"]) + "\n"
+        return f"@dataclass\nclass {name}({bases}):\n" + "\n".join(body) + "\n"
 
     def value_deps(self, st):
         return {f["type"] for f in st["fields"] if not f.get("embedded") and f["type"] in self.file["structs"]}

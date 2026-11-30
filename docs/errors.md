@@ -6,8 +6,6 @@ A response whose status is not one the method expects raises
 [UnexpectedResponseError][nomadpy.error_unexpected_response.UnexpectedResponseError]
 with `status_code`, `status_text`, `body` (the response body as text) and
 `expected` (the statuses the method accepts). Most methods expect `200`.
-Connection failures raise `urllib.error.URLError`. A client certificate
-without its key, or the reverse, raises `ValueError` when the client is built.
 
 ```python
 from nomadpy import Client, UnexpectedResponseError
@@ -30,6 +28,19 @@ The checked variable operations (`checked_create`, `checked_update`,
 modify index differs from `check_index`; `conflict` is the variable the
 server holds.
 
+## Other exceptions
+
+| Exception | Raised by | When |
+|---|---|---|
+| `urllib.error.URLError` | Every request | The connection fails. |
+| `ValueError` | `Client()` | The address scheme is not `http` or `https`, or a client certificate is given without its key, or the reverse. |
+| `ValueError` | Some ACL, node pool and Sentinel policy methods, `Jobs.plan` | An argument fails validation, such as a missing name or ID. The request is not sent. |
+| `LookupError` | `Variables.read`, `Jobs.version_by_tag` | The variable or the version tag does not exist. |
+| `RuntimeError` | `Agent.join` | The agent answers the join with an error. |
+| `TimeoutError` | [Streams](queries.md#streams), `Allocations.exec`, `Jobs.action_exec` | A wait for more data outlasts `timeout`. |
+| `ImportError` | `Allocations.exec`, `Jobs.action_exec` | The `exec` extra is not installed. |
+| `ConnectionError` | `Allocations.exec`, `Jobs.action_exec` | The server closes the connection before the command exits. |
+
 ## Editions
 
 Community and Enterprise surfaces are implemented identically. There is no
@@ -40,17 +51,9 @@ endpoints and fields are marked in the docstrings and in the
 [Go and HTTP mapping](reference/mapping/index.md) as the
 [Nomad API docs](https://developer.hashicorp.com/nomad/api-docs) mark them.
 
-Enterprise-only surfaces as of the current API docs:
-
-- Endpoint groups: quotas, Sentinel policies, recommendations, `/v1/operator/license`, `/v1/operator/utilization`, allocation task pause.
-- Fields on Community resources: namespace `Quota` and `NodePoolConfiguration`; node pool `SchedulerConfiguration`; job `Multiregion`; vertical scaling policies; autopilot redundancy-zone and upgrade-migration settings.
-
-Quotas and Sentinel additionally require the Governance & Policy module on
-the licence, and Sentinel requires ACLs to be enabled on the server.
-
 ### Observed Community responses
 
-Nomad Community 2.1.1 answers Enterprise calls as follows. The integration
+Nomad Community {{ nomad_version }} answers Enterprise calls as follows. The integration
 tests assert these responses.
 
 | Request | Community response |
