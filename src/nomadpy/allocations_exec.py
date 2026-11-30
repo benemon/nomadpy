@@ -1,10 +1,9 @@
 """Exec sessions over the allocation exec and job action WebSocket endpoints, the port of allocations_exec.go.
 
-The session needs the websockets package, installed by the `exec` extra. It
-is imported when a session starts, so the rest of the package carries no
-dependency. The Go session dials the allocation's node first and falls back
-to the server; this one always goes through the server, like every other
-call in the package.
+The session needs the websockets package, installed by the `exec` extra.
+The Go session dials the allocation's node first and falls back to the
+server; this one always goes through the server, like every other call in
+the package.
 """
 
 from __future__ import annotations
