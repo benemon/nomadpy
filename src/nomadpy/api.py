@@ -155,17 +155,18 @@ class _ServerNameHTTPSHandler(urllib.request.HTTPSHandler):
 
     def __init__(self, context: ssl.SSLContext, server_name: str):
         super().__init__(context=context)
+        self._ssl_context = context
         self._server_name = server_name
 
     def https_open(self, req):
-        server_name = self._server_name
+        context, server_name = self._ssl_context, self._server_name
 
         class Connection(http.client.HTTPSConnection):
             def connect(self):
                 http.client.HTTPConnection.connect(self)
-                self.sock = self._context.wrap_socket(self.sock, server_hostname=server_name)
+                self.sock = context.wrap_socket(self.sock, server_hostname=server_name)
 
-        return self.do_open(Connection, req, context=self._context)
+        return self.do_open(Connection, req, context=context)
 
 
 def _msec(d: timedelta) -> str:
