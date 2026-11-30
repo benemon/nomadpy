@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import codecs
 import http.client
 import json
 import os
@@ -9,7 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from datetime import timedelta
 from typing import Any
 from collections.abc import Iterator
@@ -101,6 +102,12 @@ class Config:
     wait_time: timedelta | None = None
     tls_config: TLSConfig = field(default_factory=TLSConfig)
     headers: dict[str, str] = field(default_factory=dict)
+
+    def __repr__(self) -> str:
+        url = urllib.parse.urlsplit(self.address)
+        shown = {f.name: getattr(self, f.name) for f in fields(self) if f.repr}
+        shown["address"] = url._replace(netloc=url.netloc.rpartition("@")[2]).geturl()
+        return "Config(" + ", ".join(f"{k}={v!r}" for k, v in shown.items()) + ")"
 
 
 def default_config() -> Config:
@@ -284,19 +291,18 @@ class Client:
     def stream_json(self, endpoint: str, q: QueryOptions | None = None, timeout: float | None = None) -> Iterator[Any]:
         """stream_json yields each JSON value of a streaming response as it arrives.
 
-        The filesystem stream sends frames without newlines, so values are
-        decoded from the byte stream as they complete. `timeout` bounds each
-        wait for more bytes, as a socket timeout; close the generator to end
-        the subscription.
+        `timeout` bounds each wait for more bytes, as a socket timeout; close
+        the generator to end the subscription.
         """
         params, headers, token = self._base_request(endpoint)
         token = self._apply_query_options(q, params, headers, token)
         resp = self._open("GET", endpoint, params, headers, token, None, (200,), timeout)
         decoder = json.JSONDecoder()
+        utf8 = codecs.getincrementaldecoder("utf-8")()
         buffer = ""
         try:
             while chunk := resp.read1(65536):
-                buffer += chunk.decode()
+                buffer += utf8.decode(chunk)
                 while True:
                     buffer = buffer.lstrip()
                     if not buffer:
