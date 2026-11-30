@@ -56,6 +56,7 @@ CSI_PLUGIN_TYPE_MONOLITH = "monolith"
 
 @dataclass
 class Action(Model):
+    """Action mirrors [api.Action](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Action)."""
     name: str = ""
     command: str = ""
     args: list[str] | None = None
@@ -63,6 +64,7 @@ class Action(Model):
 
 @dataclass
 class Affinity(Model):
+    """Affinity mirrors [api.Affinity](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Affinity)."""
     l_target: str = ""
     r_target: str = ""
     operand: str = ""
@@ -71,6 +73,7 @@ class Affinity(Model):
 
 @dataclass
 class AllocCheckStatus(Model):
+    """AllocCheckStatus mirrors [api.AllocCheckStatus](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#AllocCheckStatus)."""
     id: str = field(default="", metadata={'json': 'ID'})
     check: str = ""
     group: str = ""
@@ -85,6 +88,7 @@ class AllocCheckStatus(Model):
 
 @dataclass
 class AllocResourceUsage(Model):
+    """AllocResourceUsage mirrors [api.AllocResourceUsage](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#AllocResourceUsage)."""
     resource_usage: ResourceUsage | None = None
     tasks: dict[str, TaskResourceUsage] | None = None
     timestamp: int = 0
@@ -92,6 +96,7 @@ class AllocResourceUsage(Model):
 
 @dataclass
 class ChangeScript(Model):
+    """ChangeScript mirrors [api.ChangeScript](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ChangeScript)."""
     command: str | None = None
     args: list[str] | None = None
     timeout: int | None = None
@@ -101,6 +106,7 @@ class ChangeScript(Model):
 
 @dataclass
 class CpuStats(Model):
+    """CpuStats mirrors [api.CpuStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CpuStats)."""
     system_mode: float = 0.0
     user_mode: float = 0.0
     total_ticks: float = 0.0
@@ -112,6 +118,7 @@ class CpuStats(Model):
 
 @dataclass
 class DisconnectStrategy(Model):
+    """DisconnectStrategy mirrors [api.DisconnectStrategy](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#DisconnectStrategy)."""
     lost_after: int | None = None
     stop_on_client_after: int | None = None
     replace: bool | None = None
@@ -120,11 +127,13 @@ class DisconnectStrategy(Model):
 
 @dataclass
 class DispatchPayloadConfig(Model):
+    """DispatchPayloadConfig mirrors [api.DispatchPayloadConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#DispatchPayloadConfig)."""
     file: str = ""
 
 
 @dataclass
 class EphemeralDisk(Model):
+    """EphemeralDisk mirrors [api.EphemeralDisk](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#EphemeralDisk)."""
     sticky: bool | None = None
     migrate: bool | None = None
     size_mb: int | None = field(default=None, metadata={'json': 'SizeMB'})
@@ -132,6 +141,7 @@ class EphemeralDisk(Model):
 
 @dataclass
 class LogConfig(Model):
+    """LogConfig mirrors [api.LogConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#LogConfig)."""
     max_files: int | None = None
     max_file_size_mb: int | None = field(default=None, metadata={'json': 'MaxFileSizeMB'})
     enabled: bool | None = None
@@ -140,6 +150,7 @@ class LogConfig(Model):
 
 @dataclass
 class MemoryStats(Model):
+    """MemoryStats mirrors [api.MemoryStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#MemoryStats)."""
     rss: int = field(default=0, metadata={'json': 'RSS'})
     cache: int = 0
     swap: int = 0
@@ -152,6 +163,7 @@ class MemoryStats(Model):
 
 @dataclass
 class MigrateStrategy(Model):
+    """MigrateStrategy mirrors [api.MigrateStrategy](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#MigrateStrategy)."""
     max_parallel: int | None = None
     health_check: str | None = None
     min_healthy_time: int | None = None
@@ -160,6 +172,7 @@ class MigrateStrategy(Model):
 
 @dataclass
 class ReschedulePolicy(Model):
+    """ReschedulePolicy mirrors [api.ReschedulePolicy](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ReschedulePolicy)."""
     attempts: int | None = None
     interval: int | None = None
     delay: int | None = None
@@ -170,6 +183,7 @@ class ReschedulePolicy(Model):
 
 @dataclass
 class ResourceUsage(Model):
+    """ResourceUsage mirrors [api.ResourceUsage](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ResourceUsage)."""
     memory_stats: MemoryStats | None = None
     cpu_stats: CpuStats | None = None
     device_stats: list[_nodes.DeviceGroupStats] | None = None
@@ -177,6 +191,7 @@ class ResourceUsage(Model):
 
 @dataclass
 class RestartPolicy(Model):
+    """RestartPolicy mirrors [api.RestartPolicy](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#RestartPolicy)."""
     interval: int | None = None
     attempts: int | None = None
     delay: int | None = None
@@ -186,6 +201,7 @@ class RestartPolicy(Model):
 
 @dataclass
 class Secret(Model):
+    """Secret mirrors [api.Secret](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Secret)."""
     name: str = ""
     provider: str = ""
     path: str = ""
@@ -195,6 +211,7 @@ class Secret(Model):
 
 @dataclass
 class Spread(Model):
+    """Spread mirrors [api.Spread](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Spread)."""
     attribute: str = ""
     weight: int | None = None
     spread_target: list[SpreadTarget] | None = None
@@ -202,12 +219,14 @@ class Spread(Model):
 
 @dataclass
 class SpreadTarget(Model):
+    """SpreadTarget mirrors [api.SpreadTarget](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#SpreadTarget)."""
     value: str = ""
     percent: int = 0
 
 
 @dataclass
 class Task(Model):
+    """Task mirrors [api.Task](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Task)."""
     name: str = ""
     driver: str = ""
     user: str = ""
@@ -243,6 +262,7 @@ class Task(Model):
 
 @dataclass
 class TaskArtifact(Model):
+    """TaskArtifact mirrors [api.TaskArtifact](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TaskArtifact)."""
     getter_source: str | None = None
     getter_options: dict[str, str] | None = None
     getter_headers: dict[str, str] | None = None
@@ -254,6 +274,7 @@ class TaskArtifact(Model):
 
 @dataclass
 class TaskCSIPluginConfig(Model):
+    """TaskCSIPluginConfig mirrors [api.TaskCSIPluginConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TaskCSIPluginConfig)."""
     id: str = field(default="", metadata={'json': 'ID'})
     type: str = ""
     mount_dir: str = ""
@@ -263,6 +284,7 @@ class TaskCSIPluginConfig(Model):
 
 @dataclass
 class TaskEvent(Model):
+    """TaskEvent mirrors [api.TaskEvent](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TaskEvent)."""
     type: str = ""
     time: int = 0
     display_message: str = ""
@@ -292,6 +314,7 @@ class TaskEvent(Model):
 
 @dataclass
 class TaskGroup(Model):
+    """TaskGroup mirrors [api.TaskGroup](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TaskGroup)."""
     name: str | None = None
     count: int | None = None
     constraints: list[_constraint.Constraint] | None = None
@@ -319,12 +342,14 @@ class TaskGroup(Model):
 
 @dataclass
 class TaskLifecycle(Model):
+    """TaskLifecycle mirrors [api.TaskLifecycle](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TaskLifecycle)."""
     hook: str = ""
     sidecar: bool = False
 
 
 @dataclass
 class TaskResourceUsage(Model):
+    """TaskResourceUsage mirrors [api.TaskResourceUsage](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TaskResourceUsage)."""
     resource_usage: ResourceUsage | None = None
     timestamp: int = 0
     pids: dict[str, ResourceUsage] | None = None
@@ -332,6 +357,7 @@ class TaskResourceUsage(Model):
 
 @dataclass
 class TaskState(Model):
+    """TaskState mirrors [api.TaskState](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TaskState)."""
     state: str = ""
     failed: bool = False
     restarts: int = 0
@@ -343,6 +369,7 @@ class TaskState(Model):
 
 @dataclass
 class Template(Model):
+    """Template mirrors [api.Template](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Template)."""
     source_path: str | None = None
     dest_path: str | None = None
     embedded_tmpl: str | None = None
@@ -364,6 +391,7 @@ class Template(Model):
 
 @dataclass
 class Vault(Model):
+    """Vault mirrors [api.Vault](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Vault)."""
     policies: list[str] | None = None
     role: str = ""
     namespace: str | None = None
@@ -377,6 +405,7 @@ class Vault(Model):
 
 @dataclass
 class VolumeMount(Model):
+    """VolumeMount mirrors [api.VolumeMount](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#VolumeMount)."""
     volume: str | None = None
     destination: str | None = None
     read_only: bool | None = None
@@ -386,6 +415,7 @@ class VolumeMount(Model):
 
 @dataclass
 class VolumeRequest(Model):
+    """VolumeRequest mirrors [api.VolumeRequest](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#VolumeRequest)."""
     name: str = ""
     type: str = ""
     source: str = ""
@@ -399,12 +429,14 @@ class VolumeRequest(Model):
 
 @dataclass
 class WaitConfig(Model):
+    """WaitConfig mirrors [api.WaitConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#WaitConfig)."""
     min: int | None = None
     max: int | None = None
 
 
 @dataclass
 class WorkloadIdentity(Model):
+    """WorkloadIdentity mirrors [api.WorkloadIdentity](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#WorkloadIdentity)."""
     name: str = ""
     audience: list[str] | None = None
     change_mode: str = ""

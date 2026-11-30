@@ -12,6 +12,7 @@ from . import tasks as _tasks
 
 @dataclass
 class Consul(Model):
+    """Consul mirrors [api.Consul](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Consul)."""
     namespace: str = ""
     cluster: str = ""
     partition: str = ""
@@ -19,6 +20,7 @@ class Consul(Model):
 
 @dataclass
 class ConsulConnect(Model):
+    """ConsulConnect mirrors [api.ConsulConnect](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulConnect)."""
     native: bool = False
     gateway: ConsulGateway | None = None
     sidecar_service: ConsulSidecarService | None = None
@@ -27,12 +29,14 @@ class ConsulConnect(Model):
 
 @dataclass
 class ConsulExposeConfig(Model):
+    """ConsulExposeConfig mirrors [api.ConsulExposeConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulExposeConfig)."""
     paths: list[ConsulExposePath] | None = None
     path: list[ConsulExposePath] | None = None
 
 
 @dataclass
 class ConsulExposePath(Model):
+    """ConsulExposePath mirrors [api.ConsulExposePath](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulExposePath)."""
     path: str = ""
     protocol: str = ""
     local_path_port: int = 0
@@ -41,6 +45,7 @@ class ConsulExposePath(Model):
 
 @dataclass
 class ConsulGateway(Model):
+    """ConsulGateway mirrors [api.ConsulGateway](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulGateway)."""
     proxy: ConsulGatewayProxy | None = None
     ingress: ConsulIngressConfigEntry | None = None
     terminating: ConsulTerminatingConfigEntry | None = None
@@ -49,6 +54,7 @@ class ConsulGateway(Model):
 
 @dataclass
 class ConsulGatewayBindAddress(Model):
+    """ConsulGatewayBindAddress mirrors [api.ConsulGatewayBindAddress](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulGatewayBindAddress)."""
     name: str = ""
     address: str = ""
     port: int = 0
@@ -56,6 +62,7 @@ class ConsulGatewayBindAddress(Model):
 
 @dataclass
 class ConsulGatewayProxy(Model):
+    """ConsulGatewayProxy mirrors [api.ConsulGatewayProxy](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulGatewayProxy)."""
     connect_timeout: int | None = None
     envoy_gateway_bind_tagged_addresses: bool = False
     envoy_gateway_bind_addresses: dict[str, ConsulGatewayBindAddress] | None = None
@@ -66,6 +73,7 @@ class ConsulGatewayProxy(Model):
 
 @dataclass
 class ConsulGatewayTLSConfig(Model):
+    """ConsulGatewayTLSConfig mirrors [api.ConsulGatewayTLSConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulGatewayTLSConfig)."""
     enabled: bool = False
     tls_min_version: str = field(default="", metadata={'json': 'TLSMinVersion'})
     tls_max_version: str = field(default="", metadata={'json': 'TLSMaxVersion'})
@@ -75,12 +83,14 @@ class ConsulGatewayTLSConfig(Model):
 
 @dataclass
 class ConsulGatewayTLSSDSConfig(Model):
+    """ConsulGatewayTLSSDSConfig mirrors [api.ConsulGatewayTLSSDSConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulGatewayTLSSDSConfig)."""
     cluster_name: str = ""
     cert_resource: str = ""
 
 
 @dataclass
 class ConsulHTTPHeaderModifiers(Model):
+    """ConsulHTTPHeaderModifiers mirrors [api.ConsulHTTPHeaderModifiers](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulHTTPHeaderModifiers)."""
     add: dict[str, str] | None = None
     set: dict[str, str] | None = None
     remove: list[str] | None = None
@@ -88,12 +98,14 @@ class ConsulHTTPHeaderModifiers(Model):
 
 @dataclass
 class ConsulIngressConfigEntry(Model):
+    """ConsulIngressConfigEntry mirrors [api.ConsulIngressConfigEntry](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulIngressConfigEntry)."""
     tls: ConsulGatewayTLSConfig | None = field(default=None, metadata={'json': 'TLS'})
     listeners: list[ConsulIngressListener] | None = None
 
 
 @dataclass
 class ConsulIngressListener(Model):
+    """ConsulIngressListener mirrors [api.ConsulIngressListener](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulIngressListener)."""
     port: int = 0
     protocol: str = ""
     services: list[ConsulIngressService] | None = None
@@ -101,6 +113,7 @@ class ConsulIngressListener(Model):
 
 @dataclass
 class ConsulIngressService(Model):
+    """ConsulIngressService mirrors [api.ConsulIngressService](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulIngressService)."""
     name: str = ""
     hosts: list[str] | None = None
     tls: ConsulGatewayTLSConfig | None = field(default=None, metadata={'json': 'TLS'})
@@ -113,6 +126,7 @@ class ConsulIngressService(Model):
 
 @dataclass
 class ConsulLinkedService(Model):
+    """ConsulLinkedService mirrors [api.ConsulLinkedService](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulLinkedService)."""
     name: str = ""
     ca_file: str = field(default="", metadata={'json': 'CAFile'})
     cert_file: str = ""
@@ -122,16 +136,18 @@ class ConsulLinkedService(Model):
 
 @dataclass
 class ConsulMeshConfigEntry(Model):
-    pass
+    """ConsulMeshConfigEntry mirrors [api.ConsulMeshConfigEntry](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulMeshConfigEntry)."""
 
 
 @dataclass
 class ConsulMeshGateway(Model):
+    """ConsulMeshGateway mirrors [api.ConsulMeshGateway](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulMeshGateway)."""
     mode: str = ""
 
 
 @dataclass
 class ConsulProxy(Model):
+    """ConsulProxy mirrors [api.ConsulProxy](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulProxy)."""
     local_service_address: str = ""
     local_service_port: int = 0
     expose: ConsulExposeConfig | None = None
@@ -143,6 +159,7 @@ class ConsulProxy(Model):
 
 @dataclass
 class ConsulSidecarService(Model):
+    """ConsulSidecarService mirrors [api.ConsulSidecarService](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulSidecarService)."""
     tags: list[str] | None = None
     port: str = ""
     proxy: ConsulProxy | None = None
@@ -152,11 +169,13 @@ class ConsulSidecarService(Model):
 
 @dataclass
 class ConsulTerminatingConfigEntry(Model):
+    """ConsulTerminatingConfigEntry mirrors [api.ConsulTerminatingConfigEntry](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulTerminatingConfigEntry)."""
     services: list[ConsulLinkedService] | None = None
 
 
 @dataclass
 class ConsulTransparentProxy(Model):
+    """ConsulTransparentProxy mirrors [api.ConsulTransparentProxy](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulTransparentProxy)."""
     uid: str = field(default="", metadata={'json': 'UID'})
     outbound_port: int = 0
     exclude_inbound_ports: list[str] | None = None
@@ -168,6 +187,7 @@ class ConsulTransparentProxy(Model):
 
 @dataclass
 class ConsulUpstream(Model):
+    """ConsulUpstream mirrors [api.ConsulUpstream](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ConsulUpstream)."""
     destination_name: str = ""
     destination_namespace: str = ""
     destination_peer: str = ""
@@ -184,6 +204,7 @@ class ConsulUpstream(Model):
 
 @dataclass
 class SidecarTask(Model):
+    """SidecarTask mirrors [api.SidecarTask](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#SidecarTask)."""
     name: str = ""
     driver: str = ""
     user: str = ""
