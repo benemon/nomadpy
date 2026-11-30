@@ -162,17 +162,18 @@ class _ServerNameHTTPSHandler(urllib.request.HTTPSHandler):
 
     def __init__(self, context: ssl.SSLContext, server_name: str):
         super().__init__(context=context)
+        self._ssl_context = context
         self._server_name = server_name
 
     def https_open(self, req):
-        server_name = self._server_name
+        context, server_name = self._ssl_context, self._server_name
 
         class Connection(http.client.HTTPSConnection):
             def connect(self):
                 http.client.HTTPConnection.connect(self)
-                self.sock = self._context.wrap_socket(self.sock, server_hostname=server_name)
+                self.sock = context.wrap_socket(self.sock, server_hostname=server_name)
 
-        return self.do_open(Connection, req, context=self._context)
+        return self.do_open(Connection, req, context=context)
 
 
 def _msec(d: timedelta) -> str:
@@ -315,8 +316,8 @@ class Client:
         finally:
             resp.close()
 
-    def websocket_target(self, endpoint: str, q: QueryOptions | None = None) -> tuple[str, dict[str, str], ssl.SSLContext | None, str]:
-        """websocket_target returns the ws or wss URL of `endpoint` with the query options applied, the request headers, the TLS context and the server name to verify."""
+    def _websocket_target(self, endpoint: str, q: QueryOptions | None = None) -> tuple[str, dict[str, str], ssl.SSLContext | None, str]:
+        """_websocket_target returns the ws or wss URL of `endpoint` with the query options applied, the request headers, the TLS context and the server name to verify."""
         params, headers, token = self._base_request(endpoint)
         token = self._apply_query_options(q, params, headers, token)
         self._authorize(headers, token)

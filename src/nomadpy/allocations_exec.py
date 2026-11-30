@@ -29,14 +29,14 @@ HEARTBEAT_INTERVAL = 10.0
 STDIN_CHUNK = 2048
 
 
-def exec_params(task: str, tty: bool, command: list[str]) -> list[tuple[str, str]]:
+def _exec_params(task: str, tty: bool, command: list[str]) -> list[tuple[str, str]]:
     # Go marshals the command without spaces; the server decodes either form, the wire fixture holds Go's.
     return [("tty", "true" if tty else "false"), ("task", task), ("command", json.dumps(command, separators=(",", ":")))]
 
 
-def run(client: Client, endpoint: str, q: QueryOptions | None, stdin: BinaryIO | None, stdout: BinaryIO | None, stderr: BinaryIO | None,
-        resize: Iterable[TerminalSize] | None, timeout: float | None) -> int:
-    """run drives one session to the command's exit and returns its exit code.
+def _run(client: Client, endpoint: str, q: QueryOptions | None, stdin: BinaryIO | None, stdout: BinaryIO | None, stderr: BinaryIO | None,
+         resize: Iterable[TerminalSize] | None, timeout: float | None) -> int:
+    """_run drives one session to the command's exit and returns its exit code.
 
     stdin is pumped to the task in a thread until EOF, then closed; without
     one the task sees EOF at once. Output frames go to stdout and stderr as
@@ -50,7 +50,7 @@ def run(client: Client, endpoint: str, q: QueryOptions | None, stdin: BinaryIO |
         from websockets.sync.client import connect
     except ImportError:
         raise ImportError("allocation exec needs the websockets package: pip install 'nomadpy[exec]'") from None
-    url, headers, ssl_context, server_name = client.websocket_target(endpoint, q)
+    url, headers, ssl_context, server_name = client._websocket_target(endpoint, q)
     try:
         with connect(url, ssl=ssl_context, server_hostname=server_name or None, additional_headers=headers, open_timeout=timeout,
                      logger=_LOG) as conn:

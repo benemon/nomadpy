@@ -296,8 +296,8 @@ class Allocation(AllocationMethods, Model):
 # end generated
 
 
-def stubs(resp: list[dict[str, Any]]) -> list[AllocationListStub]:
-    """stubs decodes a list response into AllocationListStub, newest first."""
+def _stubs(resp: list[dict[str, Any]]) -> list[AllocationListStub]:
+    """_stubs decodes a list response into AllocationListStub, newest first."""
     stubs = [AllocationListStub.from_json(a) for a in resp]
     stubs.sort(key=lambda a: a.create_index, reverse=True)
     return stubs
@@ -311,7 +311,7 @@ class Allocations:
 
     def list(self, q: QueryOptions | None = None) -> tuple[list[AllocationListStub], QueryMeta]:
         resp, qm = self._client.query("/v1/allocations", q)
-        return stubs(resp), qm
+        return _stubs(resp), qm
 
     def prefix_list(self, prefix: str) -> tuple[list[AllocationListStub], QueryMeta]:
         return self.list(QueryOptions(prefix=prefix))
@@ -366,7 +366,7 @@ class Allocations:
         hangs the terminal up, so stdin must stay open until the command
         exits. `timeout` bounds the handshake and each wait for output.
         """
-        from .allocations_exec import exec_params, run
+        from .allocations_exec import _exec_params, _run
 
-        endpoint = f"/v1/client/allocation/{quote(alloc_id, safe='')}/exec?" + urlencode(exec_params(task, tty, command))
-        return run(self._client, endpoint, q, stdin, stdout, stderr, resize, timeout)
+        endpoint = f"/v1/client/allocation/{quote(alloc_id, safe='')}/exec?" + urlencode(_exec_params(task, tty, command))
+        return _run(self._client, endpoint, q, stdin, stdout, stderr, resize, timeout)
