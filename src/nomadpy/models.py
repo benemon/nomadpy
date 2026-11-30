@@ -10,8 +10,8 @@ from typing import Any
 GO_ZERO_TIME = "0001-01-01T00:00:00Z"
 
 
-def json_name(name: str) -> str:
-    """json_name converts a snake_case field name to the Go struct field name Nomad uses in JSON."""
+def _json_name(name: str) -> str:
+    """_json_name converts a snake_case field name to the Go struct field name Nomad uses in JSON."""
     return "".join(part.capitalize() for part in name.split("_"))
 
 
@@ -37,7 +37,7 @@ class Model:
         hints = typing.get_type_hints(cls)
         kwargs = {}
         for f in dataclasses.fields(cls):
-            key = f.metadata.get("json", json_name(f.name))
+            key = f.metadata.get("json", _json_name(f.name))
             if key not in data:
                 continue
             if f.metadata.get("duration") == "string":
@@ -58,7 +58,7 @@ class Model:
                 value = format_duration(value) if value else f.metadata.get("zero", "")
             elif f.metadata.get("time") and not value:
                 value = GO_ZERO_TIME
-            out[f.metadata.get("json", json_name(f.name))] = _encode(value)
+            out[f.metadata.get("json", _json_name(f.name))] = _encode(value)
         return out
 
 
