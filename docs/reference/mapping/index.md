@@ -1,6 +1,8 @@
 # Go and HTTP mapping
 
-One table per service class: the Python method, the Go methods of the pinned `api` module it ports, the requests `oracle/fixtures/wire.json` records for it (path segments such as `j1` are the fixture's identifiers), and the Nomad API docs page for the endpoint. Enterprise endpoints are marked as the API docs mark them.
+One table per service class: the Python method, the Go methods of the pinned `api` module it ports, the requests `oracle/fixtures/wire.json` records for it, and the Nomad API docs page for the endpoint. Enterprise endpoints are marked as the API docs mark them. An empty API docs cell is an endpoint the API docs do not document.
+
+Recorded paths are decoded and carry the fixture's identifiers in place of path parameters. Some identifiers hold a space or a slash to test escaping: `GET /v1/job/j 1/x` is a request for the job `j 1/x`.
 
 - [ACLAuth](acl_auth.md)
 - [ACLAuthMethods](acl_auth_methods.md)
