@@ -47,14 +47,14 @@ ignores any other value.
 
 | Field | Effect |
 |---|---|
-| `address` | Scheme, host and port of every request. `http` and `https` only. Userinfo in the URL (`https://user:pass@host`) is sent as HTTP basic authentication and never echoed in errors. |
+| `address` | Scheme, host and port of every request. `http` and `https` only. For HTTP basic authentication, set `http_auth` or `NOMAD_HTTP_AUTH`. Userinfo in the URL (`https://user:pass@host`) is the alternative: it takes precedence over `http_auth` and is never echoed in errors. |
 | `region` | `region` query parameter on every request unless the request's options set one. |
 | `namespace` | `namespace` query parameter on every request unless the request's options set one. |
 | `secret_id` | `X-Nomad-Token` header unless the request's options set `auth_token`. |
 | `http_auth` | `Authorization: Basic` header, when the address carries no userinfo. |
 | `wait_time` | `wait` query parameter on every request, as milliseconds. |
 | `tls_config` | See below. |
-| `headers` | Sent on every request; the request's options may add to them. |
+| `headers` | Sent on every request. The request's options add headers and replace any of the same name. |
 
 `set_region`, `set_namespace` and `set_secret_id` change the client's
 config in place.

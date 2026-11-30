@@ -26,6 +26,9 @@ nav:
 
 plugins:
   - search
+  - macros:
+      on_undefined: strict
+      on_error_fail: true
   - literate-nav:
       implicit_index: true
   - mkdocstrings:
