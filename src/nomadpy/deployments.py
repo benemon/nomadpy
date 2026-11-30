@@ -62,7 +62,7 @@ class DeploymentUpdateResponse(Model):
     reverted_job_version: int | None = None
 
 
-def deployments(resp: list[dict[str, Any]]) -> list[Deployment]:
+def _deployments(resp: list[dict[str, Any]]) -> list[Deployment]:
     """deployments decodes a list response into Deployment, newest first."""
     deployments = [Deployment.from_json(d) for d in resp]
     deployments.sort(key=lambda d: d.create_index, reverse=True)
@@ -77,7 +77,7 @@ class Deployments:
 
     def list(self, q: QueryOptions | None = None) -> tuple[list[Deployment], QueryMeta]:
         resp, qm = self._client.query("/v1/deployments", q)
-        return deployments(resp), qm
+        return _deployments(resp), qm
 
     def prefix_list(self, prefix: str) -> tuple[list[Deployment], QueryMeta]:
         return self.list(QueryOptions(prefix=prefix))
@@ -88,7 +88,7 @@ class Deployments:
 
     def allocations(self, deployment_id: str, q: QueryOptions | None = None) -> tuple[list[_allocations.AllocationListStub], QueryMeta]:
         resp, qm = self._client.query(f"/v1/deployment/allocations/{quote(deployment_id, safe='')}", q)
-        return _allocations.stubs(resp), qm
+        return _allocations._stubs(resp), qm
 
     def fail(self, deployment_id: str, w: WriteOptions | None = None) -> tuple[DeploymentUpdateResponse, WriteMeta]:
         return self._update("fail", deployment_id, {"DeploymentID": deployment_id}, w)

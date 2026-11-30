@@ -108,4 +108,4 @@ class Evaluations:
 
     def allocations(self, eval_id: str, q: QueryOptions | None = None) -> tuple[list[_allocations.AllocationListStub], QueryMeta]:
         resp, qm = self._client.query(f"/v1/evaluation/{quote(eval_id, safe='')}/allocations", q)
-        return _allocations.stubs(resp), qm
+        return _allocations._stubs(resp), qm

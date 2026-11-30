@@ -309,8 +309,8 @@ class Client:
         finally:
             resp.close()
 
-    def websocket_target(self, endpoint: str, q: QueryOptions | None = None) -> tuple[str, dict[str, str], ssl.SSLContext | None, str]:
-        """websocket_target returns the ws or wss URL of `endpoint` with the query options applied, the request headers, the TLS context and the server name to verify."""
+    def _websocket_target(self, endpoint: str, q: QueryOptions | None = None) -> tuple[str, dict[str, str], ssl.SSLContext | None, str]:
+        """_websocket_target returns the ws or wss URL of `endpoint` with the query options applied, the request headers, the TLS context and the server name to verify."""
         params, headers, token = self._base_request(endpoint)
         token = self._apply_query_options(q, params, headers, token)
         self._authorize(headers, token)
