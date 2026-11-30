@@ -35,8 +35,14 @@ def start_agent(binary, extra_hcl="", env=None, ready=None):
     http, rpc, serf = free_ports(3)
     workdir = tempfile.mkdtemp(prefix="nomadpy-agent-")
     config = os.path.join(workdir, "agent.hcl")
+    # The cloud fingerprinters probe 169.254.169.254. On a CI runner that probe can hang past its deadline, and
+    # Nomad then fails client setup and the agent exits; a loopback dev agent has no cloud attributes to find.
     with open(config, "w") as f:
-        f.write(f"ports {{ http = {http} rpc = {rpc} serf = {serf} }}\n{extra_hcl}")
+        f.write(
+            f"ports {{ http = {http} rpc = {rpc} serf = {serf} }}\n"
+            'client { options = { "fingerprint.denylist" = "env_aws,env_azure,env_digitalocean,env_gce" } }\n'
+            f"{extra_hcl}"
+        )
     log = open(os.path.join(workdir, "agent.log"), "w")
     proc = subprocess.Popen(
         [binary, "agent", "-dev", "-bind", "127.0.0.1", "-config", config, "-log-level", "ERROR"],
