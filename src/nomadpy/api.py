@@ -9,7 +9,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from datetime import timedelta
 from typing import Any
 from collections.abc import Iterator
@@ -101,6 +101,12 @@ class Config:
     wait_time: timedelta | None = None
     tls_config: TLSConfig = field(default_factory=TLSConfig)
     headers: dict[str, str] = field(default_factory=dict)
+
+    def __repr__(self) -> str:
+        url = urllib.parse.urlsplit(self.address)
+        shown = {f.name: getattr(self, f.name) for f in fields(self) if f.repr}
+        shown["address"] = url._replace(netloc=url.netloc.rpartition("@")[2]).geturl()
+        return "Config(" + ", ".join(f"{k}={v!r}" for k, v in shown.items()) + ")"
 
 
 def default_config() -> Config:

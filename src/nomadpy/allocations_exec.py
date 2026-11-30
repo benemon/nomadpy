@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import base64
 import json
+import logging
 import threading
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, BinaryIO
@@ -20,6 +21,10 @@ from .api import QueryOptions, UnexpectedResponseError
 
 if TYPE_CHECKING:
     from .api import Client
+
+# websockets logs every handshake header, the ACL token among them, when its logger is enabled for DEBUG.
+_LOG = logging.getLogger(__name__)
+_LOG.setLevel(logging.INFO)
 
 HEARTBEAT_INTERVAL = 10.0
 STDIN_CHUNK = 2048
@@ -48,7 +53,8 @@ def run(client: Client, endpoint: str, q: QueryOptions | None, stdin: BinaryIO |
         raise ImportError("allocation exec needs the websockets package: pip install 'nomadpy[exec]'") from None
     url, headers, ssl_context, server_name = client.websocket_target(endpoint, q)
     try:
-        with connect(url, ssl=ssl_context, server_hostname=server_name or None, additional_headers=headers, open_timeout=timeout) as conn:
+        with connect(url, ssl=ssl_context, server_hostname=server_name or None, additional_headers=headers, open_timeout=timeout,
+                     logger=_LOG) as conn:
             return _session(conn, stdin, stdout, stderr, resize, timeout)
     except InvalidStatus as e:
         body = (e.response.body or b"").decode(errors="replace").strip()

@@ -191,7 +191,13 @@ def test_options_repr_omits_credentials():
         assert "SECRET-ID" not in text and "PASS-WORD" not in text and "AUTH-TOKEN" not in text
 
 
+def test_config_repr_omits_address_userinfo():
+    config = Config(address="https://user:PASS-WORD@host:1")
+    assert "PASS-WORD" not in repr(config) and "user" not in repr(config) and "https://host:1" in repr(config)
+
+
 def test_unsupported_scheme_error_omits_userinfo():
     with pytest.raises(ValueError) as e:
         Client(Config(address="ftp://user:PASS-WORD@host:1"))
     assert "PASS-WORD" not in str(e.value) and "user" not in str(e.value) and "ftp://host:1" in str(e.value)
+
