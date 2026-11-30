@@ -49,7 +49,7 @@ class NamespaceConsulConfiguration(Model):
 
 @dataclass
 class Namespace(Model):
-    """Namespace; Quota, NodePoolConfiguration, VaultConfiguration and ConsulConfiguration are Enterprise."""
+    """Namespace is a namespace and its configuration. Its Quota, NodePoolConfiguration, VaultConfiguration and ConsulConfiguration fields are Enterprise."""
 
     name: str = ""
     description: str = ""
