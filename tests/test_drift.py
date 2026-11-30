@@ -29,7 +29,7 @@ from pathlib import Path
 import pytest
 
 import nomadpy
-from nomadpy.models import Model, json_name
+from nomadpy.models import Model, _json_name
 
 ROOT = Path(__file__).resolve().parent.parent
 SURFACE = json.loads((ROOT / "oracle/fixtures/surface.json").read_text())
@@ -202,7 +202,7 @@ def test_structs(go_file):
         if not is_model(cls):
             continue
         go_fields = {f["json"]: f for f in expand_embedded(st["fields"])}
-        py_fields = {f.metadata.get("json", json_name(f.name)): f for f in dataclasses.fields(cls)}
+        py_fields = {f.metadata.get("json", _json_name(f.name)): f for f in dataclasses.fields(cls)}
         for missing in sorted(go_fields.keys() - py_fields.keys()):
             problems.append(f"{name}: Go field {missing} is not on the dataclass")
         for extra in sorted(py_fields.keys() - go_fields.keys()):

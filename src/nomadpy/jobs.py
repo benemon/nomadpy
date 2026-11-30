@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, BinaryIO
 from urllib.parse import quote, urlencode
 
-from .deployments import Deployment, deployments
+from .deployments import Deployment, _deployments
 from .evaluations import Evaluation
 from .api import QueryOptions
 from .models import Model
@@ -403,10 +403,10 @@ class Jobs:
                     resize: Iterable[_allocations.TerminalSize] | None = None, q: QueryOptions | None = None,
                     timeout: float | None = None) -> int:
         """action_exec runs a job action's command in the allocation's task and returns its exit code, as Allocations.exec does; needs the `exec` extra."""
-        from .allocations_exec import exec_params, run
+        from .allocations_exec import _exec_params, _run
 
-        params = exec_params(task, tty, command) + [("action", action), ("allocID", alloc_id), ("group", task_group)]
-        return run(self._client, _path(job_id) + "/action?" + urlencode(params), q, stdin, stdout, stderr, resize, timeout)
+        params = _exec_params(task, tty, command) + [("action", action), ("allocID", alloc_id), ("group", task_group)]
+        return _run(self._client, _path(job_id) + "/action?" + urlencode(params), q, stdin, stdout, stderr, resize, timeout)
 
     def scale(self, job_id: str, group: str, count: int | None = None, message: str = "", error: bool = False,
               meta: dict[str, Any] | None = None, w: WriteOptions | None = None) -> tuple[JobRegisterResponse, WriteMeta]:
@@ -446,11 +446,11 @@ class Jobs:
 
     def allocations(self, job_id: str, all_allocs: bool = False, q: QueryOptions | None = None) -> tuple[list[_allocations.AllocationListStub], QueryMeta]:
         resp, qm = self._client.query(_path(job_id) + f"/allocations?all={str(all_allocs).lower()}", q)
-        return _allocations.stubs(resp), qm
+        return _allocations._stubs(resp), qm
 
     def deployments(self, job_id: str, all: bool = False, q: QueryOptions | None = None) -> tuple[list[Deployment], QueryMeta]:
         resp, qm = self._client.query(_path(job_id) + f"/deployments?all={str(all).lower()}", q)
-        return deployments(resp), qm
+        return _deployments(resp), qm
 
     def latest_deployment(self, job_id: str, q: QueryOptions | None = None) -> tuple[Deployment | None, QueryMeta]:
         resp, qm = self._client.query(_path(job_id) + "/deployment", q)

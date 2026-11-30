@@ -1,3 +1,4 @@
+import json
 import os
 from datetime import timedelta
 
@@ -191,7 +192,30 @@ def test_options_repr_omits_credentials():
         assert "SECRET-ID" not in text and "PASS-WORD" not in text and "AUTH-TOKEN" not in text
 
 
+def test_config_repr_omits_address_userinfo():
+    config = Config(address="https://user:PASS-WORD@host:1")
+    assert "PASS-WORD" not in repr(config) and "user" not in repr(config) and "https://host:1" in repr(config)
+
+
 def test_unsupported_scheme_error_omits_userinfo():
     with pytest.raises(ValueError) as e:
         Client(Config(address="ftp://user:PASS-WORD@host:1"))
     assert "PASS-WORD" not in str(e.value) and "user" not in str(e.value) and "ftp://host:1" in str(e.value)
+
+
+def test_stream_json_decodes_a_character_split_across_reads(monkeypatch):
+    payload = json.dumps({"Meta": {"owner": "Zoë"}}, ensure_ascii=False).encode()
+    split = payload.index("ë".encode()) + 1
+
+    class Response:
+        chunks = [payload[:split], payload[split:]]
+
+        def read1(self, n):
+            return self.chunks.pop(0) if self.chunks else b""
+
+        def close(self):
+            pass
+
+    client = Client(Config(address="http://127.0.0.1:1"))
+    monkeypatch.setattr(client, "_open", lambda *a, **k: Response())
+    assert list(client.stream_json("/v1/event/stream")) == [{"Meta": {"owner": "Zoë"}}]

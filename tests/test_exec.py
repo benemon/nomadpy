@@ -52,3 +52,26 @@ def test_action_exec(client):
         assert code == 0 and out.getvalue() == b"acted\n"
     finally:
         client.jobs.deregister("nomadpy-action", purge=True)
+
+
+def test_exec_handshake_headers_stay_out_of_debug_logs(caplog):
+    import base64
+    import logging
+    import threading
+
+    from websockets.sync.server import serve
+
+    from nomadpy import Client, Config, HttpBasicAuth
+    from nomadpy.allocations_exec import _run
+
+    quiet = logging.getLogger("test.exec.server")
+    quiet.setLevel(logging.INFO)
+    with serve(lambda conn: conn.close(), "127.0.0.1", 0, logger=quiet) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        port = server.socket.getsockname()[1]
+        client = Client(Config(address=f"http://127.0.0.1:{port}", secret_id="SECRET-ID", http_auth=HttpBasicAuth("user", "PASS-WORD")))
+        caplog.set_level(logging.DEBUG)
+        with pytest.raises(ConnectionError):
+            _run(client, "/v1/client/allocation/a1/exec", None, None, None, None, None, 5)
+        server.shutdown()
+    assert "SECRET-ID" not in caplog.text and base64.b64encode(b"user:PASS-WORD").decode() not in caplog.text

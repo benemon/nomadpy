@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import codecs
 import http.client
 import json
 import os
@@ -9,7 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from datetime import timedelta
 from typing import Any
 from collections.abc import Iterator
@@ -102,6 +103,12 @@ class Config:
     tls_config: TLSConfig = field(default_factory=TLSConfig)
     headers: dict[str, str] = field(default_factory=dict)
 
+    def __repr__(self) -> str:
+        url = urllib.parse.urlsplit(self.address)
+        shown = {f.name: getattr(self, f.name) for f in fields(self) if f.repr}
+        shown["address"] = url._replace(netloc=url.netloc.rpartition("@")[2]).geturl()
+        return "Config(" + ", ".join(f"{k}={v!r}" for k, v in shown.items()) + ")"
+
 
 def default_config() -> Config:
     """default_config returns a default configuration for the client, read from the NOMAD_* environment."""
@@ -155,17 +162,18 @@ class _ServerNameHTTPSHandler(urllib.request.HTTPSHandler):
 
     def __init__(self, context: ssl.SSLContext, server_name: str):
         super().__init__(context=context)
+        self._ssl_context = context
         self._server_name = server_name
 
     def https_open(self, req):
-        server_name = self._server_name
+        context, server_name = self._ssl_context, self._server_name
 
         class Connection(http.client.HTTPSConnection):
             def connect(self):
                 http.client.HTTPConnection.connect(self)
-                self.sock = self._context.wrap_socket(self.sock, server_hostname=server_name)
+                self.sock = context.wrap_socket(self.sock, server_hostname=server_name)
 
-        return self.do_open(Connection, req, context=self._context)
+        return self.do_open(Connection, req, context=context)
 
 
 def _msec(d: timedelta) -> str:
@@ -283,19 +291,18 @@ class Client:
     def stream_json(self, endpoint: str, q: QueryOptions | None = None, timeout: float | None = None) -> Iterator[Any]:
         """stream_json yields each JSON value of a streaming response as it arrives.
 
-        The filesystem stream sends frames without newlines, so values are
-        decoded from the byte stream as they complete. `timeout` bounds each
-        wait for more bytes, as a socket timeout; close the generator to end
-        the subscription.
+        `timeout` bounds each wait for more bytes, as a socket timeout; close
+        the generator to end the subscription.
         """
         params, headers, token = self._base_request(endpoint)
         token = self._apply_query_options(q, params, headers, token)
         resp = self._open("GET", endpoint, params, headers, token, None, (200,), timeout)
         decoder = json.JSONDecoder()
+        utf8 = codecs.getincrementaldecoder("utf-8")()
         buffer = ""
         try:
             while chunk := resp.read1(65536):
-                buffer += chunk.decode()
+                buffer += utf8.decode(chunk)
                 while True:
                     buffer = buffer.lstrip()
                     if not buffer:
@@ -309,8 +316,8 @@ class Client:
         finally:
             resp.close()
 
-    def websocket_target(self, endpoint: str, q: QueryOptions | None = None) -> tuple[str, dict[str, str], ssl.SSLContext | None, str]:
-        """websocket_target returns the ws or wss URL of `endpoint` with the query options applied, the request headers, the TLS context and the server name to verify."""
+    def _websocket_target(self, endpoint: str, q: QueryOptions | None = None) -> tuple[str, dict[str, str], ssl.SSLContext | None, str]:
+        """_websocket_target returns the ws or wss URL of `endpoint` with the query options applied, the request headers, the TLS context and the server name to verify."""
         params, headers, token = self._base_request(endpoint)
         token = self._apply_query_options(q, params, headers, token)
         self._authorize(headers, token)

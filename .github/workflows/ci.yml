@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.11", "3.13"]
+        python-version: ["3.11", "3.13", "3.14"]
         lane: [community, enterprise]
     env:
       NOMAD_LICENSE: ${{ matrix.lane == 'enterprise' && secrets.NOMAD_LICENSE || '' }}
