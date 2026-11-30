@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import codecs
 import http.client
 import json
 import os
@@ -298,10 +299,11 @@ class Client:
         token = self._apply_query_options(q, params, headers, token)
         resp = self._open("GET", endpoint, params, headers, token, None, (200,), timeout)
         decoder = json.JSONDecoder()
+        utf8 = codecs.getincrementaldecoder("utf-8")()
         buffer = ""
         try:
             while chunk := resp.read1(65536):
-                buffer += chunk.decode()
+                buffer += utf8.decode(chunk)
                 while True:
                     buffer = buffer.lstrip()
                     if not buffer:
