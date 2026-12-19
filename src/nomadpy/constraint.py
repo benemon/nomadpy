@@ -21,7 +21,7 @@ CONSTRAINT_ATTRIBUTE_IS_NOT_SET = "is_not_set"
 
 @dataclass
 class Constraint(Model):
-    """Constraint mirrors [api.Constraint](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Constraint)."""
+    """Constraint mirrors [api.Constraint](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#Constraint)."""
     l_target: str = ""
     r_target: str = ""
     operand: str = ""

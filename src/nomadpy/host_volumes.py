@@ -28,7 +28,7 @@ HOST_VOLUME_ACCESS_MODE_SINGLE_NODE_MULTI_WRITER = "single-node-multi-writer"
 
 @dataclass
 class HostVolume(Model):
-    """HostVolume mirrors [api.HostVolume](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#HostVolume)."""
+    """HostVolume mirrors [api.HostVolume](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#HostVolume)."""
     namespace: str = ""
     id: str = field(default="", metadata={'json': 'ID'})
     name: str = ""
@@ -52,28 +52,28 @@ class HostVolume(Model):
 
 @dataclass
 class HostVolumeCapability(Model):
-    """HostVolumeCapability mirrors [api.HostVolumeCapability](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#HostVolumeCapability)."""
+    """HostVolumeCapability mirrors [api.HostVolumeCapability](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#HostVolumeCapability)."""
     attachment_mode: str = ""
     access_mode: str = ""
 
 
 @dataclass
 class HostVolumeCreateResponse(Model):
-    """HostVolumeCreateResponse mirrors [api.HostVolumeCreateResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#HostVolumeCreateResponse)."""
+    """HostVolumeCreateResponse mirrors [api.HostVolumeCreateResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#HostVolumeCreateResponse)."""
     volume: HostVolume | None = None
     warnings: str = ""
 
 
 @dataclass
 class HostVolumeRegisterResponse(Model):
-    """HostVolumeRegisterResponse mirrors [api.HostVolumeRegisterResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#HostVolumeRegisterResponse)."""
+    """HostVolumeRegisterResponse mirrors [api.HostVolumeRegisterResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#HostVolumeRegisterResponse)."""
     volume: HostVolume | None = None
     warnings: str = ""
 
 
 @dataclass
 class HostVolumeStub(Model):
-    """HostVolumeStub mirrors [api.HostVolumeStub](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#HostVolumeStub)."""
+    """HostVolumeStub mirrors [api.HostVolumeStub](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#HostVolumeStub)."""
     namespace: str = ""
     id: str = field(default="", metadata={'json': 'ID'})
     name: str = ""

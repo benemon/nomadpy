@@ -37,7 +37,7 @@ JOB_DISPATCH_LAUNCH_SUFFIX = "/dispatch-"
 
 @dataclass
 class DesiredUpdates(Model):
-    """DesiredUpdates mirrors [api.DesiredUpdates](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#DesiredUpdates)."""
+    """DesiredUpdates mirrors [api.DesiredUpdates](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#DesiredUpdates)."""
     ignore: int = 0
     place: int = 0
     migrate: int = 0
@@ -54,7 +54,7 @@ class DesiredUpdates(Model):
 
 @dataclass
 class FieldDiff(Model):
-    """FieldDiff mirrors [api.FieldDiff](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#FieldDiff)."""
+    """FieldDiff mirrors [api.FieldDiff](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#FieldDiff)."""
     type: str = ""
     name: str = ""
     old: str = ""
@@ -64,7 +64,7 @@ class FieldDiff(Model):
 
 @dataclass
 class Job(Model):
-    """Job mirrors [api.Job](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Job)."""
+    """Job mirrors [api.Job](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#Job)."""
     region: str | None = None
     namespace: str | None = None
     id: str | None = field(default=None, metadata={'json': 'ID'})
@@ -107,7 +107,7 @@ class Job(Model):
 
 @dataclass
 class JobDiff(Model):
-    """JobDiff mirrors [api.JobDiff](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#JobDiff)."""
+    """JobDiff mirrors [api.JobDiff](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#JobDiff)."""
     type: str = ""
     id: str = field(default="", metadata={'json': 'ID'})
     fields: list[FieldDiff] | None = None
@@ -117,7 +117,7 @@ class JobDiff(Model):
 
 @dataclass
 class JobSubmission(Model):
-    """JobSubmission mirrors [api.JobSubmission](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#JobSubmission)."""
+    """JobSubmission mirrors [api.JobSubmission](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#JobSubmission)."""
     source: str = ""
     format: str = ""
     variable_flags: dict[str, str] | None = None
@@ -126,21 +126,21 @@ class JobSubmission(Model):
 
 @dataclass
 class JobUIConfig(Model):
-    """JobUIConfig mirrors [api.JobUIConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#JobUIConfig)."""
+    """JobUIConfig mirrors [api.JobUIConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#JobUIConfig)."""
     description: str = ""
     links: list[JobUILink] | None = None
 
 
 @dataclass
 class JobUILink(Model):
-    """JobUILink mirrors [api.JobUILink](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#JobUILink)."""
+    """JobUILink mirrors [api.JobUILink](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#JobUILink)."""
     label: str = ""
     url: str = field(default="", metadata={'json': 'URL'})
 
 
 @dataclass
 class JobVersionTag(Model):
-    """JobVersionTag mirrors [api.JobVersionTag](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#JobVersionTag)."""
+    """JobVersionTag mirrors [api.JobVersionTag](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#JobVersionTag)."""
     name: str = ""
     description: str = ""
     tagged_time: int = 0
@@ -148,14 +148,14 @@ class JobVersionTag(Model):
 
 @dataclass
 class Multiregion(Model):
-    """Multiregion mirrors [api.Multiregion](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Multiregion)."""
+    """Multiregion mirrors [api.Multiregion](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#Multiregion)."""
     strategy: MultiregionStrategy | None = None
     regions: list[MultiregionRegion] | None = None
 
 
 @dataclass
 class MultiregionRegion(Model):
-    """MultiregionRegion mirrors [api.MultiregionRegion](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#MultiregionRegion)."""
+    """MultiregionRegion mirrors [api.MultiregionRegion](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#MultiregionRegion)."""
     name: str = ""
     count: int | None = None
     datacenters: list[str] | None = None
@@ -165,14 +165,14 @@ class MultiregionRegion(Model):
 
 @dataclass
 class MultiregionStrategy(Model):
-    """MultiregionStrategy mirrors [api.MultiregionStrategy](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#MultiregionStrategy)."""
+    """MultiregionStrategy mirrors [api.MultiregionStrategy](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#MultiregionStrategy)."""
     max_parallel: int | None = None
     on_failure: str | None = None
 
 
 @dataclass
 class ObjectDiff(Model):
-    """ObjectDiff mirrors [api.ObjectDiff](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ObjectDiff)."""
+    """ObjectDiff mirrors [api.ObjectDiff](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#ObjectDiff)."""
     type: str = ""
     name: str = ""
     fields: list[FieldDiff] | None = None
@@ -181,7 +181,7 @@ class ObjectDiff(Model):
 
 @dataclass
 class ParameterizedJobConfig(Model):
-    """ParameterizedJobConfig mirrors [api.ParameterizedJobConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#ParameterizedJobConfig)."""
+    """ParameterizedJobConfig mirrors [api.ParameterizedJobConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#ParameterizedJobConfig)."""
     payload: str = ""
     meta_required: list[str] | None = None
     meta_optional: list[str] | None = None
@@ -189,7 +189,7 @@ class ParameterizedJobConfig(Model):
 
 @dataclass
 class PeriodicConfig(Model):
-    """PeriodicConfig mirrors [api.PeriodicConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#PeriodicConfig)."""
+    """PeriodicConfig mirrors [api.PeriodicConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#PeriodicConfig)."""
     enabled: bool | None = None
     spec: str | None = None
     specs: list[str] | None = None
@@ -200,14 +200,14 @@ class PeriodicConfig(Model):
 
 @dataclass
 class PlanAnnotations(Model):
-    """PlanAnnotations mirrors [api.PlanAnnotations](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#PlanAnnotations)."""
+    """PlanAnnotations mirrors [api.PlanAnnotations](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#PlanAnnotations)."""
     desired_tg_updates: dict[str, DesiredUpdates] | None = field(default=None, metadata={'json': 'DesiredTGUpdates'})
     preempted_allocs: list[_allocations.AllocationListStub] | None = None
 
 
 @dataclass
 class TaskDiff(Model):
-    """TaskDiff mirrors [api.TaskDiff](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TaskDiff)."""
+    """TaskDiff mirrors [api.TaskDiff](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#TaskDiff)."""
     type: str = ""
     name: str = ""
     fields: list[FieldDiff] | None = None
@@ -217,7 +217,7 @@ class TaskDiff(Model):
 
 @dataclass
 class TaskGroupDiff(Model):
-    """TaskGroupDiff mirrors [api.TaskGroupDiff](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TaskGroupDiff)."""
+    """TaskGroupDiff mirrors [api.TaskGroupDiff](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#TaskGroupDiff)."""
     type: str = ""
     name: str = ""
     fields: list[FieldDiff] | None = None
@@ -228,7 +228,7 @@ class TaskGroupDiff(Model):
 
 @dataclass
 class UpdateStrategy(Model):
-    """UpdateStrategy mirrors [api.UpdateStrategy](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#UpdateStrategy)."""
+    """UpdateStrategy mirrors [api.UpdateStrategy](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#UpdateStrategy)."""
     stagger: int | None = None
     max_parallel: int | None = None
     health_check: str | None = None
