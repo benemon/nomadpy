@@ -91,7 +91,8 @@ jobs:
       - name: Drift
         run: pytest -q tests/test_drift.py tests/test_wire.py
       - name: Generated models match
-        run: git diff --exit-code --stat -- src/nomadpy
+        # Each model's docstring links the Go type at the bumped api version; only a change beyond that link is drift.
+        run: git diff --exit-code --stat -I 'pkg\.go\.dev/github\.com/hashicorp/nomad/api@' -- src/nomadpy
 
   live:
     name: live (${{ matrix.lane }})

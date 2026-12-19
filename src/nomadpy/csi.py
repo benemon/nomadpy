@@ -31,14 +31,14 @@ CSI_VOLUME_TYPE_CSI = "csi"
 
 @dataclass
 class CSIMountOptions(Model):
-    """CSIMountOptions mirrors [api.CSIMountOptions](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIMountOptions)."""
+    """CSIMountOptions mirrors [api.CSIMountOptions](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIMountOptions)."""
     fs_type: str = field(default="", metadata={'json': 'FSType'})
     mount_flags: list[str] | None = None
 
 
 @dataclass
 class CSIPlugin(Model):
-    """CSIPlugin mirrors [api.CSIPlugin](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIPlugin)."""
+    """CSIPlugin mirrors [api.CSIPlugin](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIPlugin)."""
     id: str = field(default="", metadata={'json': 'ID'})
     provider: str = ""
     version: str = ""
@@ -58,7 +58,7 @@ class CSIPlugin(Model):
 
 @dataclass
 class CSIPluginListStub(Model):
-    """CSIPluginListStub mirrors [api.CSIPluginListStub](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIPluginListStub)."""
+    """CSIPluginListStub mirrors [api.CSIPluginListStub](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIPluginListStub)."""
     id: str = field(default="", metadata={'json': 'ID'})
     provider: str = ""
     controller_required: bool = False
@@ -72,7 +72,7 @@ class CSIPluginListStub(Model):
 
 @dataclass
 class CSISnapshot(Model):
-    """CSISnapshot mirrors [api.CSISnapshot](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSISnapshot)."""
+    """CSISnapshot mirrors [api.CSISnapshot](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSISnapshot)."""
     id: str = field(default="", metadata={'json': 'ID'})
     external_source_volume_id: str = field(default="", metadata={'json': 'ExternalSourceVolumeID'})
     size_bytes: int = 0
@@ -87,20 +87,20 @@ class CSISnapshot(Model):
 
 @dataclass
 class CSISnapshotCreateResponse(Model):
-    """CSISnapshotCreateResponse mirrors [api.CSISnapshotCreateResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSISnapshotCreateResponse)."""
+    """CSISnapshotCreateResponse mirrors [api.CSISnapshotCreateResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSISnapshotCreateResponse)."""
     snapshots: list[CSISnapshot] | None = None
 
 
 @dataclass
 class CSISnapshotListResponse(Model):
-    """CSISnapshotListResponse mirrors [api.CSISnapshotListResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSISnapshotListResponse)."""
+    """CSISnapshotListResponse mirrors [api.CSISnapshotListResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSISnapshotListResponse)."""
     snapshots: list[CSISnapshot] | None = None
     next_token: str = ""
 
 
 @dataclass
 class CSIVolume(Model):
-    """CSIVolume mirrors [api.CSIVolume](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIVolume)."""
+    """CSIVolume mirrors [api.CSIVolume](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIVolume)."""
     id: str = field(default="", metadata={'json': 'ID'})
     name: str = ""
     external_id: str = field(default="", metadata={'json': 'ExternalID'})
@@ -140,21 +140,21 @@ class CSIVolume(Model):
 
 @dataclass
 class CSIVolumeCapability(Model):
-    """CSIVolumeCapability mirrors [api.CSIVolumeCapability](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIVolumeCapability)."""
+    """CSIVolumeCapability mirrors [api.CSIVolumeCapability](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIVolumeCapability)."""
     access_mode: str = ""
     attachment_mode: str = ""
 
 
 @dataclass
 class CSIVolumeCreateResponse(Model):
-    """CSIVolumeCreateResponse mirrors [api.CSIVolumeCreateResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIVolumeCreateResponse)."""
+    """CSIVolumeCreateResponse mirrors [api.CSIVolumeCreateResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIVolumeCreateResponse)."""
     volumes: list[CSIVolume] | None = None
     warnings: str = ""
 
 
 @dataclass
 class CSIVolumeExternalStub(Model):
-    """CSIVolumeExternalStub mirrors [api.CSIVolumeExternalStub](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIVolumeExternalStub)."""
+    """CSIVolumeExternalStub mirrors [api.CSIVolumeExternalStub](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIVolumeExternalStub)."""
     external_id: str = field(default="", metadata={'json': 'ExternalID'})
     capacity_bytes: int = 0
     volume_context: dict[str, str] | None = None
@@ -167,14 +167,14 @@ class CSIVolumeExternalStub(Model):
 
 @dataclass
 class CSIVolumeListExternalResponse(Model):
-    """CSIVolumeListExternalResponse mirrors [api.CSIVolumeListExternalResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIVolumeListExternalResponse)."""
+    """CSIVolumeListExternalResponse mirrors [api.CSIVolumeListExternalResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIVolumeListExternalResponse)."""
     volumes: list[CSIVolumeExternalStub] | None = None
     next_token: str = ""
 
 
 @dataclass
 class CSIVolumeListStub(Model):
-    """CSIVolumeListStub mirrors [api.CSIVolumeListStub](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIVolumeListStub)."""
+    """CSIVolumeListStub mirrors [api.CSIVolumeListStub](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIVolumeListStub)."""
     id: str = field(default="", metadata={'json': 'ID'})
     namespace: str = ""
     name: str = ""
@@ -201,7 +201,7 @@ class CSIVolumeListStub(Model):
 
 @dataclass
 class CSIVolumeRegisterResponse(Model):
-    """CSIVolumeRegisterResponse mirrors [api.CSIVolumeRegisterResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIVolumeRegisterResponse)."""
+    """CSIVolumeRegisterResponse mirrors [api.CSIVolumeRegisterResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIVolumeRegisterResponse)."""
     volumes: list[CSIVolume] | None = None
     warnings: str = ""
 

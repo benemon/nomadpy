@@ -11,7 +11,7 @@ from . import tasks as _tasks
 
 @dataclass
 class Attribute(Model):
-    """Attribute mirrors [api.Attribute](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Attribute)."""
+    """Attribute mirrors [api.Attribute](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#Attribute)."""
     float_val: float | None = field(default=None, metadata={'json': 'Float', 'omitempty': True})
     int_val: int | None = field(default=None, metadata={'json': 'Int', 'omitempty': True})
     string_val: str | None = field(default=None, metadata={'json': 'String', 'omitempty': True})
@@ -21,13 +21,13 @@ class Attribute(Model):
 
 @dataclass
 class CNIConfig(Model):
-    """CNIConfig mirrors [api.CNIConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CNIConfig)."""
+    """CNIConfig mirrors [api.CNIConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CNIConfig)."""
     args: dict[str, str] | None = None
 
 
 @dataclass
 class DNSConfig(Model):
-    """DNSConfig mirrors [api.DNSConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#DNSConfig)."""
+    """DNSConfig mirrors [api.DNSConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#DNSConfig)."""
     servers: list[str] | None = None
     searches: list[str] | None = None
     options: list[str] | None = None
@@ -35,14 +35,14 @@ class DNSConfig(Model):
 
 @dataclass
 class NUMAResource(Model):
-    """NUMAResource mirrors [api.NUMAResource](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#NUMAResource)."""
+    """NUMAResource mirrors [api.NUMAResource](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#NUMAResource)."""
     affinity: str = ""
     devices: list[str] | None = None
 
 
 @dataclass
 class NetworkResource(Model):
-    """NetworkResource mirrors [api.NetworkResource](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#NetworkResource)."""
+    """NetworkResource mirrors [api.NetworkResource](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#NetworkResource)."""
     mode: str = ""
     device: str = ""
     cidr: str = field(default="", metadata={'json': 'CIDR'})
@@ -57,7 +57,7 @@ class NetworkResource(Model):
 
 @dataclass
 class NodeDevice(Model):
-    """NodeDevice mirrors [api.NodeDevice](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#NodeDevice)."""
+    """NodeDevice mirrors [api.NodeDevice](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#NodeDevice)."""
     id: str = field(default="", metadata={'json': 'ID'})
     healthy: bool = False
     health_description: str = ""
@@ -66,13 +66,13 @@ class NodeDevice(Model):
 
 @dataclass
 class NodeDeviceLocality(Model):
-    """NodeDeviceLocality mirrors [api.NodeDeviceLocality](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#NodeDeviceLocality)."""
+    """NodeDeviceLocality mirrors [api.NodeDeviceLocality](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#NodeDeviceLocality)."""
     pci_bus_id: str = field(default="", metadata={'json': 'PciBusID'})
 
 
 @dataclass
 class NodeDeviceResource(Model):
-    """NodeDeviceResource mirrors [api.NodeDeviceResource](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#NodeDeviceResource)."""
+    """NodeDeviceResource mirrors [api.NodeDeviceResource](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#NodeDeviceResource)."""
     vendor: str = ""
     type: str = ""
     name: str = ""
@@ -82,7 +82,7 @@ class NodeDeviceResource(Model):
 
 @dataclass
 class Port(Model):
-    """Port mirrors [api.Port](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Port)."""
+    """Port mirrors [api.Port](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#Port)."""
     label: str = ""
     value: int = 0
     to: int = 0
@@ -92,7 +92,7 @@ class Port(Model):
 
 @dataclass
 class RequestedDevice(Model):
-    """RequestedDevice mirrors [api.RequestedDevice](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#RequestedDevice)."""
+    """RequestedDevice mirrors [api.RequestedDevice](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#RequestedDevice)."""
     name: str = ""
     count: int | None = None
     constraints: list[_constraint.Constraint] | None = None
@@ -101,7 +101,7 @@ class RequestedDevice(Model):
 
 @dataclass
 class Resources(Model):
-    """Resources mirrors [api.Resources](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Resources)."""
+    """Resources mirrors [api.Resources](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#Resources)."""
     cpu: int | None = field(default=None, metadata={'json': 'CPU'})
     cores: int | None = None
     memory_mb: int | None = field(default=None, metadata={'json': 'MemoryMB'})

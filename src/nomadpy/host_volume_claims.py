@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 @dataclass
 class TaskGroupHostVolumeClaim(Model):
-    """TaskGroupHostVolumeClaim mirrors [api.TaskGroupHostVolumeClaim](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TaskGroupHostVolumeClaim)."""
+    """TaskGroupHostVolumeClaim mirrors [api.TaskGroupHostVolumeClaim](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#TaskGroupHostVolumeClaim)."""
     id: str = field(default="", metadata={'json': 'ID'})
     namespace: str = ""
     job_id: str = field(default="", metadata={'json': 'JobID'})

@@ -35,28 +35,28 @@ BATCH_QUEUE_TYPE_PASSTHROUGH = "passthrough"
 
 @dataclass
 class AgeConfig(Model):
-    """AgeConfig mirrors [api.AgeConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#AgeConfig)."""
+    """AgeConfig mirrors [api.AgeConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#AgeConfig)."""
     weight: int = 0
     max: int = 0
 
 
 @dataclass
 class BatchJobQueueJobsResponse(Model):
-    """BatchJobQueueJobsResponse mirrors [api.BatchJobQueueJobsResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#BatchJobQueueJobsResponse)."""
+    """BatchJobQueueJobsResponse mirrors [api.BatchJobQueueJobsResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#BatchJobQueueJobsResponse)."""
     type: str = ""
     workloads: Any = None
 
 
 @dataclass
 class BatchJobQueueStatusResponse(Model):
-    """BatchJobQueueStatusResponse mirrors [api.BatchJobQueueStatusResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#BatchJobQueueStatusResponse)."""
+    """BatchJobQueueStatusResponse mirrors [api.BatchJobQueueStatusResponse](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#BatchJobQueueStatusResponse)."""
     type: str = ""
     status: Any = None
 
 
 @dataclass
 class BatchQueueConfig(Model):
-    """BatchQueueConfig mirrors [api.BatchQueueConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#BatchQueueConfig)."""
+    """BatchQueueConfig mirrors [api.BatchQueueConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#BatchQueueConfig)."""
     constraint_timeout: int = 0
     dynamic_priority: DynamicQueueConfig | None = None
     fifo: FifoQueueConfig | None = None
@@ -64,7 +64,7 @@ class BatchQueueConfig(Model):
 
 @dataclass
 class DynamicPriorityTenant(Model):
-    """DynamicPriorityTenant mirrors [api.DynamicPriorityTenant](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#DynamicPriorityTenant)."""
+    """DynamicPriorityTenant mirrors [api.DynamicPriorityTenant](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#DynamicPriorityTenant)."""
     tenant_id: str = field(default="", metadata={'json': 'TenantID'})
     percentage_used: int = 0
     tenant_fairshare: dict[str, float] | None = None
@@ -73,7 +73,7 @@ class DynamicPriorityTenant(Model):
 
 @dataclass
 class DynamicPriorityWorkload(Model):
-    """DynamicPriorityWorkload mirrors [api.DynamicPriorityWorkload](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#DynamicPriorityWorkload)."""
+    """DynamicPriorityWorkload mirrors [api.DynamicPriorityWorkload](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#DynamicPriorityWorkload)."""
     job_id: str = field(default="", metadata={'json': 'JobID'})
     tenant: str = ""
     status: str = ""
@@ -89,12 +89,12 @@ class DynamicPriorityWorkload(Model):
 
 @dataclass
 class FifoQueueConfig(Model):
-    """FifoQueueConfig mirrors [api.FifoQueueConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#FifoQueueConfig)."""
+    """FifoQueueConfig mirrors [api.FifoQueueConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#FifoQueueConfig)."""
 
 
 @dataclass
 class JobSizeConfig(Model):
-    """JobSizeConfig mirrors [api.JobSizeConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#JobSizeConfig)."""
+    """JobSizeConfig mirrors [api.JobSizeConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#JobSizeConfig)."""
     cpu_weight: int = 0
     cpu_max: int = 0
     memory_weight: int = 0
@@ -103,7 +103,7 @@ class JobSizeConfig(Model):
 
 @dataclass
 class TenantFairshareConfig(Model):
-    """TenantFairshareConfig mirrors [api.TenantFairshareConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#TenantFairshareConfig)."""
+    """TenantFairshareConfig mirrors [api.TenantFairshareConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#TenantFairshareConfig)."""
     tenant_type: str = ""
     metadata_key: str = ""
     cpu_weight: int = 0
@@ -113,7 +113,7 @@ class TenantFairshareConfig(Model):
 
 @dataclass
 class Workload(Model):
-    """Workload mirrors [api.Workload](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Workload)."""
+    """Workload mirrors [api.Workload](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#Workload)."""
     job_id: str = field(default="", metadata={'json': 'JobID'})
     position: int = 0
     status: str = ""
@@ -122,7 +122,7 @@ class Workload(Model):
 
 @dataclass
 class DynamicQueueConfig(Model):
-    """DynamicQueueConfig mirrors [api.DynamicQueueConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#DynamicQueueConfig)."""
+    """DynamicQueueConfig mirrors [api.DynamicQueueConfig](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#DynamicQueueConfig)."""
     calc_interval: int = 0
     tenant_fairshare: TenantFairshareConfig = field(default_factory=TenantFairshareConfig)
     age: AgeConfig = field(default_factory=AgeConfig)

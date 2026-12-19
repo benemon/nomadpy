@@ -124,7 +124,7 @@ NODE_EVENT_SUBSYSTEM_CLUSTER = "Cluster"
 
 @dataclass
 class CSIControllerInfo(Model):
-    """CSIControllerInfo mirrors [api.CSIControllerInfo](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIControllerInfo)."""
+    """CSIControllerInfo mirrors [api.CSIControllerInfo](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIControllerInfo)."""
     supports_create_delete: bool = False
     supports_attach_detach: bool = False
     supports_list_volumes: bool = False
@@ -141,7 +141,7 @@ class CSIControllerInfo(Model):
 
 @dataclass
 class CSIInfo(Model):
-    """CSIInfo mirrors [api.CSIInfo](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSIInfo)."""
+    """CSIInfo mirrors [api.CSIInfo](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSIInfo)."""
     plugin_id: str = field(default="", metadata={'json': 'PluginID'})
     alloc_id: str = field(default="", metadata={'json': 'AllocID'})
     healthy: bool = False
@@ -155,7 +155,7 @@ class CSIInfo(Model):
 
 @dataclass
 class CSINodeInfo(Model):
-    """CSINodeInfo mirrors [api.CSINodeInfo](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSINodeInfo)."""
+    """CSINodeInfo mirrors [api.CSINodeInfo](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSINodeInfo)."""
     id: str = field(default="", metadata={'json': 'ID'})
     max_volumes: int = 0
     accessible_topology: CSITopology | None = None
@@ -167,20 +167,20 @@ class CSINodeInfo(Model):
 
 @dataclass
 class CSITopology(Model):
-    """CSITopology mirrors [api.CSITopology](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSITopology)."""
+    """CSITopology mirrors [api.CSITopology](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSITopology)."""
     segments: dict[str, str] | None = None
 
 
 @dataclass
 class CSITopologyRequest(Model):
-    """CSITopologyRequest mirrors [api.CSITopologyRequest](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#CSITopologyRequest)."""
+    """CSITopologyRequest mirrors [api.CSITopologyRequest](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#CSITopologyRequest)."""
     required: list[CSITopology] | None = None
     preferred: list[CSITopology] | None = None
 
 
 @dataclass
 class DeviceGroupStats(Model):
-    """DeviceGroupStats mirrors [api.DeviceGroupStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#DeviceGroupStats)."""
+    """DeviceGroupStats mirrors [api.DeviceGroupStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#DeviceGroupStats)."""
     vendor: str = ""
     type: str = ""
     name: str = ""
@@ -189,7 +189,7 @@ class DeviceGroupStats(Model):
 
 @dataclass
 class DeviceStats(Model):
-    """DeviceStats mirrors [api.DeviceStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#DeviceStats)."""
+    """DeviceStats mirrors [api.DeviceStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#DeviceStats)."""
     summary: StatValue | None = None
     stats: StatObject | None = None
     timestamp: str = field(default="", metadata={'time': True})
@@ -197,7 +197,7 @@ class DeviceStats(Model):
 
 @dataclass
 class HostCPUStats(Model):
-    """HostCPUStats mirrors [api.HostCPUStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#HostCPUStats)."""
+    """HostCPUStats mirrors [api.HostCPUStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#HostCPUStats)."""
     cpu: str = field(default="", metadata={'json': 'CPU'})
     user: float = 0.0
     system: float = 0.0
@@ -206,7 +206,7 @@ class HostCPUStats(Model):
 
 @dataclass
 class HostDiskStats(Model):
-    """HostDiskStats mirrors [api.HostDiskStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#HostDiskStats)."""
+    """HostDiskStats mirrors [api.HostDiskStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#HostDiskStats)."""
     device: str = ""
     mountpoint: str = ""
     size: int = 0
@@ -218,7 +218,7 @@ class HostDiskStats(Model):
 
 @dataclass
 class HostMemoryStats(Model):
-    """HostMemoryStats mirrors [api.HostMemoryStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#HostMemoryStats)."""
+    """HostMemoryStats mirrors [api.HostMemoryStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#HostMemoryStats)."""
     total: int = 0
     available: int = 0
     used: int = 0
@@ -227,7 +227,7 @@ class HostMemoryStats(Model):
 
 @dataclass
 class HostNetworkInfo(Model):
-    """HostNetworkInfo mirrors [api.HostNetworkInfo](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#HostNetworkInfo)."""
+    """HostNetworkInfo mirrors [api.HostNetworkInfo](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#HostNetworkInfo)."""
     name: str = ""
     cidr: str = field(default="", metadata={'json': 'CIDR'})
     interface: str = ""
@@ -236,7 +236,7 @@ class HostNetworkInfo(Model):
 
 @dataclass
 class HostStats(Model):
-    """HostStats mirrors [api.HostStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#HostStats)."""
+    """HostStats mirrors [api.HostStats](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#HostStats)."""
     memory: HostMemoryStats | None = None
     cpu: list[HostCPUStats] | None = field(default=None, metadata={'json': 'CPU'})
     disk_stats: list[HostDiskStats] | None = None
@@ -248,7 +248,7 @@ class HostStats(Model):
 
 @dataclass
 class HostVolumeInfo(Model):
-    """HostVolumeInfo mirrors [api.HostVolumeInfo](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#HostVolumeInfo)."""
+    """HostVolumeInfo mirrors [api.HostVolumeInfo](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#HostVolumeInfo)."""
     path: str = ""
     read_only: bool = False
     id: str = field(default="", metadata={'json': 'ID'})
@@ -256,7 +256,7 @@ class HostVolumeInfo(Model):
 
 @dataclass
 class Node(Model):
-    """Node mirrors [api.Node](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#Node)."""
+    """Node mirrors [api.Node](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#Node)."""
     id: str = field(default="", metadata={'json': 'ID'})
     datacenter: str = ""
     name: str = ""
@@ -293,7 +293,7 @@ class Node(Model):
 
 @dataclass
 class NodeEvent(Model):
-    """NodeEvent mirrors [api.NodeEvent](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#NodeEvent)."""
+    """NodeEvent mirrors [api.NodeEvent](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#NodeEvent)."""
     message: str = ""
     subsystem: str = ""
     details: dict[str, str] | None = None
@@ -303,14 +303,14 @@ class NodeEvent(Model):
 
 @dataclass
 class StatObject(Model):
-    """StatObject mirrors [api.StatObject](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#StatObject)."""
+    """StatObject mirrors [api.StatObject](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#StatObject)."""
     nested: dict[str, StatObject] | None = None
     attributes: dict[str, StatValue] | None = None
 
 
 @dataclass
 class StatValue(Model):
-    """StatValue mirrors [api.StatValue](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261102183041-8384458dc8ac#StatValue)."""
+    """StatValue mirrors [api.StatValue](https://pkg.go.dev/github.com/hashicorp/nomad/api@v0.0.0-20261203142733-d7d6b9c28442#StatValue)."""
     float_numerator_val: float | None = field(default=None, metadata={'omitempty': True})
     float_denominator_val: float | None = field(default=None, metadata={'omitempty': True})
     int_numerator_val: int | None = field(default=None, metadata={'omitempty': True})

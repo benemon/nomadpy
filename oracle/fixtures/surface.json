@@ -1,6 +1,6 @@
 {
   "module": "github.com/hashicorp/nomad/api",
-  "version": "v0.0.0-20261102183041-8384458dc8ac",
+  "version": "v0.0.0-20261203142733-d7d6b9c28442",
   "files": {
     "acl.go": {
       "methods": [
@@ -13466,6 +13466,10 @@
         {
           "name": "SchedulerAlgorithmSpread",
           "value": "\"spread\""
+        },
+        {
+          "name": "SchedulerAlgorithmSpreadCPUOnly",
+          "value": "\"spread_cpu\""
         }
       ],
       "types": {
